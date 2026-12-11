@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'uz.model3d.market'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "uz.model3d.market"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Release debug kaliti bilan imzolanmaydi: tarqatishdan oldin o'z keystore'ingiz bilan
+            // imzolang (Build > Generate Signed App Bundle / APK).
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        buildConfig true // LoginActivity: demo hisoblar faqat debug versiyada
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// Ilovada tashqi kutubxona yo'q (faqat Android SDK); JUnit faqat unit testlar uchun
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

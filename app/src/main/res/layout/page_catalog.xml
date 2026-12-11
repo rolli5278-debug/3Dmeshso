@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <EditText
+        android:id="@+id/et_search"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_search"
+        android:drawableStart="@drawable/ic_search"
+        android:drawablePadding="10dp"
+        android:drawableTint="@color/text_hint"
+        android:elevation="2dp"
+        android:hint="@string/search_hint"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:singleLine="true"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
+        android:textSize="15sp" />
+
+    <HorizontalScrollView
+        android:fadingEdgeLength="32dp"
+        android:requiresFadingEdge="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="8dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/chips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/chip_all" style="@style/Chip" android:text="@string/filter_all" />
+            <TextView android:id="@+id/chip_free" style="@style/Chip" android:text="@string/filter_free" />
+            <TextView android:id="@+id/chip_paid" style="@style/Chip" android:text="@string/filter_paid" />
+            <Spinner
+                android:id="@+id/sp_category"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_chip"
+                android:paddingStart="8dp"
+                android:popupBackground="@drawable/bg_card" />
+            <Spinner
+                android:id="@+id/sp_sort"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_chip"
+                android:paddingStart="8dp"
+                android:popupBackground="@drawable/bg_card" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/tv_result_count"
+        style="@style/TextCaption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="10dp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <GridView
+            android:id="@+id/grid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:horizontalSpacing="12dp"
+            android:columnWidth="160dp"
+            android:numColumns="auto_fit"
+            android:padding="12dp"
+            android:paddingBottom="24dp"
+            android:scrollbarStyle="outsideOverlay"
+            android:listSelector="@android:color/transparent"
+            android:stretchMode="columnWidth"
+            android:verticalSpacing="12dp" />
+
+        <include
+            android:id="@+id/empty_catalog"
+            layout="@layout/view_empty" />
+    </FrameLayout>
+</LinearLayout>

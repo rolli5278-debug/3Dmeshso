@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <Toolbar
+            android:id="@+id/toolbar"
+            style="@style/ToolbarStyle"
+            android:theme="@android:style/ThemeOverlay.Material.Dark.ActionBar"
+            android:elevation="0dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/surface"
+            android:elevation="4dp">
+
+            <TextView android:id="@+id/tab_users" style="@style/TabText" android:text="@string/admin_users" />
+            <TextView android:id="@+id/tab_products" style="@style/TabText" android:text="@string/admin_products" />
+            <TextView android:id="@+id/tab_stats" style="@style/TabText" android:text="@string/admin_stats" />
+        </LinearLayout>
+
+        <ViewFlipper
+            android:id="@+id/flipper"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:inAnimation="@android:anim/fade_in"
+            android:outAnimation="@android:anim/fade_out">
+
+            <include layout="@layout/page_admin_users" />
+            <include layout="@layout/page_admin_products" />
+            <include layout="@layout/page_admin_stats" />
+        </ViewFlipper>
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/fab"
+        android:layout_width="@dimen/fab_size"
+        android:layout_height="@dimen/fab_size"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:background="@drawable/bg_fab"
+        android:contentDescription="@string/add_user"
+        android:elevation="6dp"
+        android:src="@drawable/ic_add"
+        android:tint="@color/white" />
+</FrameLayout>

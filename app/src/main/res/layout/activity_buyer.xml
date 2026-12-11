@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <Toolbar
+        android:id="@+id/toolbar"
+        style="@style/ToolbarStyle"
+        android:theme="@android:style/ThemeOverlay.Material.Dark.ActionBar"
+        android:title="@string/app_name" />
+
+    <ViewFlipper
+        android:id="@+id/flipper"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:inAnimation="@android:anim/fade_in"
+        android:outAnimation="@android:anim/fade_out">
+
+        <include layout="@layout/page_catalog" />
+        <include layout="@layout/page_cart" />
+        <include layout="@layout/page_library" />
+        <include layout="@layout/page_profile" />
+    </ViewFlipper>
+
+    <!-- Bottom navigation -->
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottom_nav_height"
+        android:background="@drawable/bg_bottom_bar"
+        android:elevation="8dp">
+
+        <LinearLayout android:id="@+id/nav_catalog" style="@style/NavItem">
+            <ImageView style="@style/NavIcon" android:src="@drawable/ic_grid" />
+            <TextView style="@style/NavLabel" android:text="@string/tab_catalog" />
+        </LinearLayout>
+
+        <FrameLayout android:id="@+id/nav_cart" style="@style/NavItem">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:duplicateParentState="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+                <ImageView style="@style/NavIcon" android:src="@drawable/ic_cart" />
+                <TextView style="@style/NavLabel" android:text="@string/tab_cart" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/cart_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="16dp"
+                android:layout_marginBottom="22dp"
+                android:minWidth="18dp"
+                android:background="@drawable/bg_cart_badge"
+                android:gravity="center"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textColor="@color/white"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif-medium"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout android:id="@+id/nav_library" style="@style/NavItem">
+            <ImageView style="@style/NavIcon" android:src="@drawable/ic_download" />
+            <TextView style="@style/NavLabel" android:text="@string/tab_library" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/nav_profile" style="@style/NavItem">
+            <ImageView style="@style/NavIcon" android:src="@drawable/ic_person" />
+            <TextView style="@style/NavLabel" android:text="@string/tab_profile" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_header"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="24dp"
+            android:paddingBottom="28dp">
+
+            <TextView
+                android:id="@+id/tv_avatar"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:background="@drawable/bg_circle_white"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="32sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tv_profile_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tv_profile_login"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#CCFFFFFF"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_profile_role"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_circle_white"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_card"
+            android:elevation="2dp"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/tv_stat1" style="@style/TextTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/tv_stat1_label" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="@color/divider" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/tv_stat2" style="@style/TextTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/tv_stat2_label" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="@color/divider" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:id="@+id/tv_stat3" style="@style/TextTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/tv_stat3_label" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_card"
+            android:elevation="2dp"
+            android:orientation="vertical">
+
+            <TextView android:id="@+id/row_change_password" style="@style/TextBody" android:layout_width="match_parent" android:layout_height="56dp"
+                android:background="?android:attr/selectableItemBackground" android:drawableStart="@drawable/ic_lock" android:drawablePadding="16dp"
+                android:drawableTint="@color/primary" android:gravity="center_vertical" android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:text="@string/change_password" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="58dp" android:background="@color/divider" />
+            <TextView android:id="@+id/row_about" style="@style/TextBody" android:layout_width="match_parent" android:layout_height="56dp"
+                android:background="?android:attr/selectableItemBackground" android:drawableStart="@drawable/ic_info" android:drawablePadding="16dp"
+                android:drawableTint="@color/primary" android:gravity="center_vertical" android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:text="@string/about" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="58dp" android:background="@color/divider" />
+            <TextView android:id="@+id/row_logout" style="@style/TextBody" android:layout_width="match_parent" android:layout_height="56dp"
+                android:background="?android:attr/selectableItemBackground" android:drawableStart="@drawable/ic_logout" android:drawablePadding="16dp"
+                android:drawableTint="@color/error" android:gravity="center_vertical" android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:text="@string/logout" android:textColor="@color/error" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/TextCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="18dp"
+            android:text="3D Market v1.0 • Oflayn sinov versiyasi" />
+    </LinearLayout>
+</ScrollView>

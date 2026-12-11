@@ -1,0 +1,11 @@
+.gradle/
+build/
+build-out/
+local.properties
+.idea/
+*.iml
+offline-build/signing/*.key
+build/
+.gradle/
+local.properties
+app/build/
